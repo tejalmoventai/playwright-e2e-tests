@@ -24,6 +24,6 @@ test('Validate user login sucessfully', async({page})=> {
     //  const ProdNameList = (await ProductName.textContent())
     // .map((text) => text.trim())
     // .filter((text) => text.length > 0);
-    //const productPrice = await page.getByTestId('shop-product-price').textContent();
+    const productPrice = await page.getByTestId('shop-product-price').textContent();
     console.log(ProductName);
 })

@@ -7,7 +7,6 @@ test.describe("Login user", () => {
       .getByRole("navigation", { name: "Main navigation" })
       .getByRole("link", { name: "Log in" })
       .click();
-    await page.getByTestId("input-email").click();
     await page.getByTestId("input-email").fill("abc123@gmail.com");
   });
 
