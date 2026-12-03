@@ -13,11 +13,19 @@
     "demo": "node ./error-handling/try-catch.js",
     "prepare": "husky",
     "lint": "eslint .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "npx playwright test tests/demo/mytest.spec.ts --headed",
+    "login": "npx playwright test tests/functional/login.spec.ts --headed",
+    "hand-ele": "npx playwright test tests/demo/handling.ele.spec.ts --headed",
+    "hand-ele:ui": "npx playwright test tests/demo/handling.ele.spec.ts --ui --headed",
+    "hand-ele:trace": "npx playwright test tests/demo/handling.ele.spec.ts --trace on",
+    "hand-ele:cli": "npx playwright test tests/demo/handling.ele.spec.ts --debug",
+    "hand-ele:tag": "npx playwright test --grep @smoke --headed"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
+    "allure-playwright": "^3.15.0",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",
     "fetch": "^1.1.0",
