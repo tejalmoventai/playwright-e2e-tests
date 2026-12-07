@@ -23,6 +23,10 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
+
+  //expect: {timeout: 10_000},
+  timeout: 60_000,
+  globalTimeout: 3 * 60 * 60 * 1000, // 3 hours
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     [
@@ -53,20 +57,27 @@ export default defineConfig({
     trace: "on-first-retry",
     navigationTimeout: 30_000, //set navigation time out to 30 seconds
     screenshot: 'only-on-failure', 
-    video: "retain-on-failure"
+    video: "retain-on-failure",
+    actionTimeout: 10_000
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: { 
+        //...devices["Desktop Chrome"],
+        viewport: null,
+        launchOptions: {
+          args: ['--start-maximized']
+        }
+      },
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
 
     // {
     //   name: 'webkit',

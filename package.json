@@ -20,7 +20,8 @@
     "hand-ele:ui": "npx playwright test tests/demo/handling.ele.spec.ts --ui --headed",
     "hand-ele:trace": "npx playwright test tests/demo/handling.ele.spec.ts --trace on",
     "hand-ele:cli": "npx playwright test tests/demo/handling.ele.spec.ts --debug",
-    "hand-ele:tag": "npx playwright test --grep @smoke --headed"
+    "hand-ele:tag": "npx playwright test --grep @smoke --headed",
+    "pw-adv-cap": "DEBUG=pw:api npx playwright test tests/demo/pw.adv.cap.login.spec.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
