@@ -61,9 +61,7 @@ test.describe("Verify login functionality", async () => {
 });
 
 test.describe("Verify login functionality", async () => {
-    test("Should prevent login with wrong email or password", async ({ page }) => {
-  });
+    test("Should prevent login with wrong email", async ({ page }) => {});
 
-  test("Should prevent login with wrong email or password", async ({ page }) => {
-  });
+    test("Should prevent login with wrong password", async ({ page }) => {});
 })

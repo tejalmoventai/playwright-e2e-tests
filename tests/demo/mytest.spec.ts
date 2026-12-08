@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, devices} from "@playwright/test";
 
 test("Should load homepage with correct title", async ({ page }) => {
   //1. Go to the home page
@@ -9,7 +9,7 @@ test("Should load homepage with correct title", async ({ page }) => {
   await expect(page.locator("//h1")).toHaveText("Welcome to the moventAI Practice App");
 });
 
-test.only("Should do something", async ({ page }) => {
+test("Should do something", async ({ page }) => {
   await page.goto("https://moventai-sdet-practice-app.vercel.app/");
 
   // await expect(page.getByRole("heading")).toContainText("Welcome to the moventAI Practice App");
@@ -21,4 +21,37 @@ test.only("Should do something", async ({ page }) => {
   await expect(page.getByTestId("btn-submit")).toBeVisible();
 
   // await page.getByRole("main").getByRole("link", { name: "Log in" }).click();
+});
+
+test("Should demo devices", async({page})=>{
+  console.log(`>>> The list of devices: ${Object.keys(devices)}`)
+})
+
+test('page.on handles every dialog', async ({ page }) => {
+  await page.goto('https://moventai-sdet-practice-app.vercel.app/playground');
+
+  page.on('dialog', async dialog => {
+    console.log(dialog.type(), '->', dialog.message());
+    await dialog.accept();
+  });
+
+  await page.getByRole('button', { name: 'Trigger Alert' }).click();
+  await page.getByRole('button', { name: 'Trigger Confirm' }).click();
+
+  await expect(page.getByTestId("confirm-result")).not.toContainText('none yet');
+  console.log(await page.getByTestId("confirm-result").textContent());
+});
+
+test.only('page.once handles only the first dialog', async ({ page }) => {
+  await page.goto('https://moventai-sdet-practice-app.vercel.app/playground');
+
+  page.once('dialog', async dialog => {
+    console.log(dialog.type(), '->', dialog.message());
+    await dialog.accept();
+  });
+
+  await page.getByRole('button', { name: 'Trigger Alert' }).click();   // handled by once
+  await page.getByRole('button', { name: 'Trigger Confirm' }).click(); // no listener left
+
+  console.log(await page.getByTestId("confirm-result").textContent());
 });

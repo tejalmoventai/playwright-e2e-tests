@@ -4,9 +4,9 @@ import { defineConfig, devices } from "@playwright/test";
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 console.log(`Hello from Config...`);
 
@@ -14,6 +14,8 @@ console.log(`Hello from Config...`);
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  globalSetup: require.resolve('./tests/helpers/global-setup.ts'),
+  globalTeardown: require.resolve('./tests/helpers/global-teardown.ts'),
   testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -81,8 +83,12 @@ export default defineConfig({
 
     // {
     //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
+    //   use: { ...devices['Desktop Safari'], ignoreHTTPSErrors: true },
     // },
+    {
+      name: "Galaxy A55",
+      use: {...devices["Galaxy A55"]}
+    }
 
     /* Test against mobile viewports. */
     // {
