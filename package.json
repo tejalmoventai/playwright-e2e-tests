@@ -13,7 +13,9 @@
     "demo": "node ./error-handling/try-catch.js",
     "prepare": "husky",
     "lint": "eslint .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test-demo" : "npx playwright test ./demo/",
+    "test-functional" : "npx playwright test ./functional/"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
