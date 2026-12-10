@@ -21,7 +21,9 @@
     "hand-ele:trace": "npx playwright test tests/demo/handling.ele.spec.ts --trace on",
     "hand-ele:cli": "npx playwright test tests/demo/handling.ele.spec.ts --debug",
     "hand-ele:tag": "npx playwright test --grep @smoke --headed",
-    "pw-adv-cap": "DEBUG=pw:api npx playwright test tests/demo/pw.adv.cap.login.spec.ts"
+    "pw-adv-cap": "DEBUG=pw:api npx playwright test tests/demo/pw.adv.cap.login.spec.ts",
+    "demo:test:data": "npx playwright test tests/demo/param.make.aptmnt.spec.ts --headed",
+    "demo:parallel": "npx playwright test --grep @demo"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

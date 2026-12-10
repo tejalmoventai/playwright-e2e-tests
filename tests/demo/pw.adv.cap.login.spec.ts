@@ -15,7 +15,7 @@ test.beforeEach("Navigate to login page", async ({ page }) => {
 test.describe("Verify login functionality", async () => {
   
 
-  test.only("Should login successfully", async ({ page }) => {
+  test("Should login successfully", async ({ page }) => {
     // test.slow()
     // test.setTimeout(120_000)
 

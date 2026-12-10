@@ -1,4 +1,5 @@
 import { test, expect, devices} from "@playwright/test";
+import constants from "../../data/constants.json"
 
 test("Should load homepage with correct title", async ({ page }) => {
   //1. Go to the home page
@@ -42,7 +43,7 @@ test('page.on handles every dialog', async ({ page }) => {
   console.log(await page.getByTestId("confirm-result").textContent());
 });
 
-test.only('page.once handles only the first dialog', async ({ page }) => {
+test('page.once handles only the first dialog', async ({ page }) => {
   await page.goto('https://moventai-sdet-practice-app.vercel.app/playground');
 
   page.once('dialog', async dialog => {
@@ -55,3 +56,15 @@ test.only('page.once handles only the first dialog', async ({ page }) => {
 
   console.log(await page.getByTestId("confirm-result").textContent());
 });
+
+test("Should demo parallel run", {tag: "@demo"}, async({page})=>{
+  await page.goto("https://moventai-sdet-practice-app.vercel.app/");
+})
+
+test("Should demo parallel run 1", {tag: "@demo"}, async({page})=>{
+  await page.goto("https://moventai-sdet-practice-app.vercel.app/");
+})
+
+test.only("Should demo constants data", async({page})=>{
+  console.log(`>>> Constant data: ${JSON.stringify(constants.STATUSCODES)}`)
+})

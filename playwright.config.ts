@@ -18,7 +18,7 @@ export default defineConfig({
   globalTeardown: require.resolve('./tests/helpers/global-teardown.ts'),
   testDir: "./tests",
   /* Run tests in files in parallel */
-  fullyParallel: true,
+  fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -55,6 +55,9 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
+    baseURL: 'https://moventai-sdet-practice-app.vercel.app/',
+    storageState: 'state.json',
+
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
     navigationTimeout: 30_000, //set navigation time out to 30 seconds
@@ -85,10 +88,10 @@ export default defineConfig({
     //   name: 'webkit',
     //   use: { ...devices['Desktop Safari'], ignoreHTTPSErrors: true },
     // },
-    {
-      name: "Galaxy A55",
-      use: {...devices["Galaxy A55"]}
-    }
+    // {
+    //   name: "Galaxy A55",
+    //   use: {...devices["Galaxy A55"]}
+    // }
 
     /* Test against mobile viewports. */
     // {

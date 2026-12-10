@@ -14,6 +14,10 @@ import { test, expect } from "@playwright/test";
  * Elemet: Button, link
  */
 
+test("Should demo parallel run", {tag: "@demo"}, async({page})=>{
+  await page.goto("https://moventai-sdet-practice-app.vercel.app/");
+})
+
 test.describe("Verify login functionality", async () => {
   test.beforeEach("Navigate to login page", async ({ page }) => {
     //1. Navigate to app
@@ -64,7 +68,7 @@ test.describe(
   "Demo elements",
   { annotation: { type: "Story", description: "JIRA-1234: Make appointment feature" }, tag:"@smoke" },
   async () => {
-    test.only(
+    test(
       "Demo drop down elements",
       { annotation: { type: "Bug", description: "Defetc: 1234 - Does not work in firefox" }, tag:"@smoke1" },
       async ({ page, browserName }, testInfo) => {
