@@ -1,5 +1,3 @@
-import { test } from "@playwright/test";
-
 /**
  * beforeAll : Declares a beforeAll hook that is executed once per worker process before all tests.resources set up in beforeAll.
  * beforeEach: Declares a beforeEach hook that is executed before each test.
@@ -7,6 +5,7 @@ import { test } from "@playwright/test";
  * afterAll: Declares an afterAll hook that is executed once per worker after all tests.  teardown
  */
 
+import { test } from "@playwright/test";
 test("demo", async () => {
   console.log("This is a testcase...");
 });

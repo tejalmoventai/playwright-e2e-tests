@@ -1,0 +1,15 @@
+{
+  "cookies": [
+    {
+      "name": "token",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMyLCJpYXQiOjE3OTY5MjgzNDUsImV4cCI6MTc5NzUzMzE0NX0.9dpoQ9YoUOGkL_rZBEse4UhQ_bqfqR4DkpYPrCQ_-Ik",
+      "domain": "moventai-sdet-practice-app.vercel.app",
+      "path": "/",
+      "expires": 1797533145.409385,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": []
+}

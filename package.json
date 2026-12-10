@@ -14,8 +14,9 @@
     "prepare": "husky",
     "lint": "eslint .",
     "format:check": "prettier --check .",
-    "test-demo" : "npx playwright test ./demo/",
-    "test-functional" : "npx playwright test ./functional/"
+    "test-demo": "npx playwright test ./demo/",
+    "test-functional": "npx playwright test ./functional/",
+    "show-repo" : "npx playwright show-report"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
@@ -29,5 +30,8 @@
     "prettier": "^3.10.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.72.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
   }
 }

@@ -1,70 +1,77 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
 
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
- */   
+ */
 export default defineConfig({
-  testDir: './tests',
+  testDir: "./tests",
   /* Run tests in files in parallel */
-  fullyParallel: true,
+  fullyParallel: false,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
+
+  globalSetup: require.resolve("./tests/helper/global-setup.ts"),
+  globalTeardown: require.resolve("./tests/helper/global-teardown"),
+
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
- reporter: [
-  [
-    'html',
-    {
-      open: 'never', // Don't auto-open HTML report
-    },
-  ],
-  [
-    'allure-playwright',
-    {
-      detail: true,
-      suiteTitle: true,
-      environmentInfo: {
-        name: 'TEST',
-        Release: 'Release 1.1',
-        node_version: process.version
+  reporter: [
+    [
+      "html",
+      {
+        open: "never", // Don't auto-open HTML report
       },
-    },
+    ],
+    [
+      "allure-playwright",
+      {
+        detail: true,
+        suiteTitle: true,
+        environmentInfo: {
+          name: "TEST",
+          Release: "Release 1.1",
+          node_version: process.version,
+        },
+      },
+    ],
   ],
-],
-  timeout : 30_000,
+  timeout: 30_000,
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+    // baseURL: "https://moventai-sdet-practice-app.vercel.app/",
+    // storageState: "state.json",
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
-    screenshot : 'only-on-failure',
-    //video : 'retain-on-failure-and-retries' 
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
+    //video : 'retain-on-failure-and-retries'
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { 
+      name: "chromium",
+      use: {
         //...devices['Desktop Chrome']
-        viewport : null,
-        launchOptions :{
-          args :['--start-maximized']
-        }
+        viewport: null,
+        launchOptions: {
+          args: ["--start-maximized"],
+        },
+        baseURL: "https://moventai-sdet-practice-app.vercel.app/",
+        storageState: "state.json",
       },
     },
 

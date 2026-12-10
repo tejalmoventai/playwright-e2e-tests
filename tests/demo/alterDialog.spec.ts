@@ -13,9 +13,9 @@ test("Demo Alert Dialog box", async ({ page },testinfo) => {
   })
 
   // Dialog Box handler
-  page.once('dialog', async dialog => {
-  await dialog.dismiss();
-});
+//   page.once('dialog', async dialog => {
+//   await dialog.dismiss();
+// });
 
   //await expect.soft(page.getByTestId("btn-trigge-alert")).toHaveText('Wr');
   await page.getByTestId("btn-trigger-alert").click();  // click on 'ok'
