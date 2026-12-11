@@ -12,7 +12,7 @@ test("Retrive the option data", async ({ page }) => {
 //   await page.waitForTimeout(1000);
 //   await page.getByLabel("Facility").selectOption("Seoul CURA Healthcare Center");
 //   await page.waitForTimeout(1000);
-//   await page.getByLabel("Facility").selectOption("Tokyo CURA Healthcare Center");
+//   await page.getByLabel("Facility").selectOption("Tokyo CURA Healthcare nCeter");
 //   await page.waitForTimeout(1000);
 
   // using Map and filter function check the equal value of Options

@@ -22,7 +22,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
 
-  globalSetup: require.resolve("./tests/helper/global-setup.ts"),
+  // globalSetup: require.resolve("./tests/helper/global-setup.ts"),
   globalTeardown: require.resolve("./tests/helper/global-teardown"),
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
@@ -70,8 +70,8 @@ export default defineConfig({
         launchOptions: {
           args: ["--start-maximized"],
         },
-        baseURL: "https://moventai-sdet-practice-app.vercel.app/",
-        storageState: "state.json",
+        // baseURL: "https://moventai-sdet-practice-app.vercel.app/",
+        // storageState: "state.json",
       },
     },
 

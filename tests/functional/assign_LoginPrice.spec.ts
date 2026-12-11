@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+import 'dotenv/config';
+
 /**
  * Assignment
  * 1. Login user with existing cread.
@@ -13,8 +15,8 @@ test("Validate user login sucessfully", async ({ page }) => {
     .getByRole("navigation", { name: "Main navigation" })
     .getByRole("link", { name: "Log in" })
     .click();
-  await page.getByTestId("input-email").fill("abc123@gmail.com");
-  await page.getByTestId("input-password").fill("Test@123");
+  await page.getByTestId("input-email").fill(process.env.MOVE_USERNAME);
+  await page.getByTestId("input-password").fill(process.env.MOVE_PASSWORD);
   await page.getByTestId("btn-submit").click();
   await expect(page).toHaveURL(/.*\/account/);
   await expect(page.getByTestId("btn-logout")).toBeVisible();

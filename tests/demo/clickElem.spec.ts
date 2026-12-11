@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import 'dotenv/config';
 
 test("Verify user click Element", async ({ page }) => {
   await page.goto("https://moventai-sdet-practice-app.vercel.app/");
@@ -8,8 +9,8 @@ test("Verify user click Element", async ({ page }) => {
     .getByRole("navigation", { name: "Main navigation" })
     .getByRole("link", { name: "Log in" })
     .click();
-  await page.getByTestId("input-email").fill("abc123@gmail.com");
-  await page.getByTestId("input-password").fill("Test@123");
+  await page.getByTestId("input-email").fill(process.env.MOVE_USERNAME);
+  await page.getByTestId("input-password").fill(process.env.MOVE_PASSWORD);
   await page.getByTestId("btn-submit").click();
 
   await expect(page.getByRole("heading")).toContainText("Your account");

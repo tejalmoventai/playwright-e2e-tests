@@ -2,10 +2,10 @@
   "cookies": [
     {
       "name": "token",
-      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMyLCJpYXQiOjE3OTY5MjgzNDUsImV4cCI6MTc5NzUzMzE0NX0.9dpoQ9YoUOGkL_rZBEse4UhQ_bqfqR4DkpYPrCQ_-Ik",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMyLCJpYXQiOjE3OTY5NTQ4MTUsImV4cCI6MTc5NzU1OTYxNX0.65O-3_XREH5nu_8MCRGPKCdktAF9hV9hAqPy9KBhCiY",
       "domain": "moventai-sdet-practice-app.vercel.app",
       "path": "/",
-      "expires": 1797533145.409385,
+      "expires": 1797559615.313369,
       "httpOnly": true,
       "secure": true,
       "sameSite": "None"
