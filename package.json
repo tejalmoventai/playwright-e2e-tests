@@ -23,12 +23,15 @@
     "hand-ele:tag": "npx playwright test --grep @smoke --headed",
     "pw-adv-cap": "DEBUG=pw:api npx playwright test tests/demo/pw.adv.cap.login.spec.ts",
     "demo:test:data": "npx playwright test tests/demo/param.make.aptmnt.spec.ts --headed",
-    "demo:parallel": "npx playwright test --grep @demo"
+    "demo:parallel": "npx playwright test --grep @demo",
+    "login:test": "npx playwright test --config=config/test.playwright.config.ts tests/functional/login.spec.ts --headed",
+    "login:dev": "npx playwright test --config=config/dev.playwright.config.ts tests/functional/login.spec.ts --headed"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "allure-playwright": "^3.15.0",
+    "csv-parse": "^7.0.3",
     "dotenv": "^18.0.10",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",

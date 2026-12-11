@@ -19,22 +19,25 @@ export default async function globalSetup(config: FullConfig) {
   // await page.context().storageState({ path: storageState as string });
   // await browser.close();
 
-  // console.log(`[INFO]: Starting the global setup...`);
-  // // Delete allure results
-  // if (process.env.RUNNER?.toUpperCase() === "LOCAL") {
-  //   console.log(`[INFO]: Detecting local runs...`);
-  //   const resultDir = path.resolve(process.cwd(), "allure-results");
-  //   console.log(`>>> resultDir: ${resultDir}`);
+  console.log(`[INFO]: Starting the global setup...`);
+  // Delete allure results
+  if (process.env.RUNNER?.toUpperCase() === "LOCAL") {
+    console.log(`[INFO]: Detecting local runs...`);
+    const resultDir = path.resolve(process.cwd(), "allure-results");
+    console.log(`>>> resultDir: ${resultDir}`);
 
-  //   if (fs.existsSync(resultDir)) {
-  //     fs.rmSync(resultDir, { recursive: true, force: true });
-  //     console.log(`[INFO]: Allure results are deleted for local run...`);
-  //   }
-  // }
-  // console.log(`[INFO]: Completed the global setup...`);
+    if (fs.existsSync(resultDir)) {
+      fs.rmSync(resultDir, { recursive: true, force: true });
+      console.log(`[INFO]: Allure results are deleted for local run...`);
+    }
+  }
+  console.log(`[INFO]: Completed the global setup...`);
 
   // All other one-off tasks go here...
   // impement storage state setup for login
+
+  //set the login cookies global variable
+  process.env.LOGIN_COOKIES = undefined
 }
 
 //export default globalSetup;

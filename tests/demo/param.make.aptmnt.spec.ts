@@ -1,7 +1,15 @@
 import { test, expect, devices } from "@playwright/test";
-import TestData from "../../data/test-data";
+//import TestData from "../../data/test-data";
+import fileHelper from "../helpers/file-helper";
+import path from "path"
 
-const makeAppTestData = TestData.makeAppointmentTestData();
+const csvFilePath = path.resolve(`${process.cwd()}/data/functional/make-apnmnt-test-data.csv`)
+
+const makeAppTestData = fileHelper.readCSV(csvFilePath)
+
+console.log(makeAppTestData)
+
+//const makeAppTestData = TestData.makeAppointmentTestData();
 
 for (const apptData of makeAppTestData) {
   test.describe("Make apnmnt", () => {
