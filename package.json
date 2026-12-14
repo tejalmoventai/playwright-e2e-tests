@@ -14,14 +14,16 @@
     "prepare": "husky",
     "lint": "eslint .",
     "format:check": "prettier --check .",
-    "test-demo": "npx playwright test ./demo/",
-    "test-functional": "npx playwright test ./functional/",
-    "show-repo" : "npx playwright show-report"
+    "test:demo": "npx playwright test ./demo/",
+    "test:functional": "npx playwright test ./functional/",
+    "show_repo": "npx playwright show-report",
+    "test:env": "npx playwright test --config=config/test.playwright.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "allure-playwright": "^3.15.0",
+    "csv-parse": "^7.0.3",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",
     "fetch": "^1.1.0",

@@ -1,7 +1,6 @@
 import { expect, chromium, type FullConfig } from "@playwright/test";
 import path from "path";
 import fs from "fs";
-import 'dotenv/config';
 
 export default async function globalSetup(config: FullConfig) {
   // Delete allure result
@@ -16,7 +15,7 @@ export default async function globalSetup(config: FullConfig) {
   }
   console.log("[INFO]: Completed global setup...");
 
-  const { baseURL, storageState } = config.projects[0].use;
+  const { baseURL, storageState } = config.projects[0].use;  // access the url and storage State from 'playwright.config'
   const browser = await chromium.launch();
   const context = await browser.newContext();
   const page = await browser.newPage();
@@ -45,6 +44,9 @@ export default async function globalSetup(config: FullConfig) {
     await browser.close();
     throw error;
   }
+
+    //set the login cookies global variable
+  //process.env.LOGIN_COOKIES = undefined
 }
 
 

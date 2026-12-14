@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import 'dotenv/config';
 
 /**
  * Assignment
@@ -9,8 +8,9 @@ import 'dotenv/config';
  * 4. Assert that all products have non-zero dollor value
  */
 
-test("Validate user login sucessfully", async ({ page }) => {
-  await page.goto("https://moventai-sdet-practice-app.vercel.app/");
+test("Validate user login sucessfully", async ({ page }, testInfo) => {
+  await page.goto('/account');
+
   await page
     .getByRole("navigation", { name: "Main navigation" })
     .getByRole("link", { name: "Log in" })

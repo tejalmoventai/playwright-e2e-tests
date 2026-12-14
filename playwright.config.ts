@@ -11,7 +11,7 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
-export default defineConfig({
+export const baseConfig = defineConfig({
   testDir: "./tests",
   /* Run tests in files in parallel */
   fullyParallel: false,
@@ -21,9 +21,6 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-
-  // globalSetup: require.resolve("./tests/helper/global-setup.ts"),
-  globalTeardown: require.resolve("./tests/helper/global-teardown"),
 
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
@@ -70,8 +67,8 @@ export default defineConfig({
         launchOptions: {
           args: ["--start-maximized"],
         },
-        // baseURL: "https://moventai-sdet-practice-app.vercel.app/",
-        // storageState: "state.json",
+        baseURL: "https://moventai-sdet-practice-app.vercel.app/",
+        storageState: "state.json",
       },
     },
 

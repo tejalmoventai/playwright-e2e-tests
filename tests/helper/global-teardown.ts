@@ -1,6 +1,4 @@
 import { expect, chromium, type FullConfig } from "@playwright/test";
-import path from "node:path";
-import fs from "fs";
 import { exec } from "node:child_process";
 import { error } from "node:console";
 import { stderr, stdout } from "node:process";
