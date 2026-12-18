@@ -1,0 +1,71 @@
+{
+  "argv": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "C:\\Users\\Dhanraj\\OneDrive\\Documents\\Playwright_main\\playwright-e2e-tests\\node_modules\\@playwright\\test\\cli.js",
+    "test",
+    "./functional/loginMoventAi.spec.ts"
+  ],
+  "configFile": "C:\\Users\\Dhanraj\\OneDrive\\Documents\\Playwright_main\\playwright-e2e-tests\\playwright.config.ts",
+  "rootDir": "C:\\Users\\Dhanraj\\OneDrive\\Documents\\Playwright_main\\playwright-e2e-tests",
+  "failOnFlakyTests": false,
+  "forbidOnly": false,
+  "fullyParallel": false,
+  "globalSetup": null,
+  "globalTeardown": null,
+  "globalTimeout": 0,
+  "grep": {},
+  "grepInvert": null,
+  "maxFailures": 0,
+  "metadata": { "actualWorkers": 1 },
+  "preserveOutput": "always",
+  "projects": [
+    {
+      "grep": {},
+      "grepInvert": null,
+      "outputDir": "C:\\Users\\Dhanraj\\OneDrive\\Documents\\Playwright_main\\playwright-e2e-tests\\test-results",
+      "repeatEach": 1,
+      "retries": 0,
+      "metadata": {},
+      "name": "",
+      "testDir": "C:\\Users\\Dhanraj\\OneDrive\\Documents\\Playwright_main\\playwright-e2e-tests",
+      "snapshotDir": "C:\\Users\\Dhanraj\\OneDrive\\Documents\\Playwright_main\\playwright-e2e-tests",
+      "testIgnore": [],
+      "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+      "timeout": 30000,
+      "use": {},
+      "dependencies": [],
+      "ignoreSnapshots": false,
+      "__projectId": ""
+    }
+  ],
+  "filteredProjects": [
+    {
+      "grep": {},
+      "grepInvert": null,
+      "outputDir": "C:\\Users\\Dhanraj\\OneDrive\\Documents\\Playwright_main\\playwright-e2e-tests\\test-results",
+      "repeatEach": 1,
+      "retries": 0,
+      "metadata": {},
+      "name": "",
+      "testDir": "C:\\Users\\Dhanraj\\OneDrive\\Documents\\Playwright_main\\playwright-e2e-tests",
+      "snapshotDir": "C:\\Users\\Dhanraj\\OneDrive\\Documents\\Playwright_main\\playwright-e2e-tests",
+      "testIgnore": [],
+      "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+      "timeout": 30000,
+      "use": {},
+      "dependencies": [],
+      "ignoreSnapshots": false,
+      "__projectId": ""
+    }
+  ],
+  "quiet": false,
+  "reporter": [["list"]],
+  "reportSlowTests": { "max": 5, "threshold": 300000 },
+  "shard": null,
+  "tags": [],
+  "updateSnapshots": "default",
+  "updateSourceMethod": "patch",
+  "version": "1.65.1",
+  "workers": 4,
+  "webServer": null
+}

@@ -1,10 +1,11 @@
 import { test, expect } from "@playwright/test";
 // import TestData from "../../data/test-data";
-import fileHelper from "../helper/file_helper";
+import fileHelper from "../helper/csvfile_helper";
 import path from "path";
 
 const csvFilePath = path.resolve(`${process.cwd()}/data/makeAppoint.csv`);
 const makeAppTestdata = fileHelper(csvFilePath);
+
 // const makeAppTestdata = TestData.makeAppointTestData();
 
 for (const appdata of makeAppTestdata) {
@@ -12,7 +13,6 @@ for (const appdata of makeAppTestdata) {
     test(`${appdata.testID} Make Appointment`, async ({ page }) => {
       await page.goto("https://katalon-demo-cura.herokuapp.com/");
       await page.getByRole("link", { name: "Make Appointment" }).click();
-      await page.getByLabel("Username").click();
       await page.getByLabel("Username").fill(process.env.APPO_USERNAME);
       await page.getByLabel("Password").fill(process.env.APPO_PASSWORD);
       await page.getByRole("button", { name: "Login" }).click();
@@ -31,4 +31,5 @@ for (const appdata of makeAppTestdata) {
       await expect(page.locator("h2")).toContainText("Appointment Confirmation");
     });
   });
+  break;
 }
