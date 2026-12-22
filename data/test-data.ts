@@ -38,4 +38,18 @@ export default class TestData {
       },
     ];
   }
+
+  static apiUserCreation() {
+    return [
+      {
+        name: "morpheus",
+        job: "leader",
+      },
+      { 
+        name: `test user_${Date.now()}`, 
+        email: `test_user_${Date.now()}@abc.com`, 
+        password: "Password1!" 
+      },
+    ];
+  }
 }

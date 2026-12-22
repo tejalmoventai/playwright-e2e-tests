@@ -14,7 +14,7 @@
     "prepare": "husky",
     "lint": "eslint .",
     "format:check": "prettier --check .",
-    "test": "npx playwright test tests/demo/mytest.spec.ts --headed",
+    "test": "npx playwright test --config=config/test.playwright.config.ts tests/demo/mytest.spec.ts --headed",
     "login": "npx playwright test tests/functional/login.spec.ts --headed",
     "hand-ele": "npx playwright test tests/demo/handling.ele.spec.ts --headed",
     "hand-ele:ui": "npx playwright test tests/demo/handling.ele.spec.ts --ui --headed",
@@ -25,12 +25,14 @@
     "demo:test:data": "npx playwright test tests/demo/param.make.aptmnt.spec.ts --headed",
     "demo:parallel": "npx playwright test --grep @demo",
     "login:test": "npx playwright test --config=config/test.playwright.config.ts tests/functional/login.spec.ts --headed",
-    "login:dev": "npx playwright test --config=config/dev.playwright.config.ts tests/functional/login.spec.ts --headed"
+    "login:dev": "npx playwright test --config=config/dev.playwright.config.ts tests/functional/login.spec.ts --headed",
+    "test:api": "npx playwright test --config=config/test.playwright.config.ts tests/api/users.api.spec.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "allure-playwright": "^3.15.0",
+    "chalk": "^6.0.1",
     "csv-parse": "^7.0.3",
     "dotenv": "^18.0.10",
     "eslint": "^10.14.0",

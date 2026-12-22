@@ -15,3 +15,22 @@ test('test', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
   await expect(page.getByTestId('btn-logout')).toBeVisible();
 });
+
+/**
+ * Register
+ * /api/auth/register
+ * POST
+ * 201
+ * Request - {"name":"test user30","email":"test_user30@abc.com","password":"Password1!"}
+ * 
+ * Response - {"id":52,"email":"test_user30@abc.com","name":"test user30","role":"student"}
+ * 
+ * Login
+ * /api/auth/login
+ * POST
+ * 200
+ * Request - {"email":"test_user30@abc.com","password":"Password1!"}
+ * 
+ * Response - {"id":52,"email":"test_user30@abc.com","name":"test user30","role":"student"}
+ */
+

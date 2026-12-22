@@ -12,7 +12,8 @@ export default defineConfig<EnvConfig>({
   use: {
     ...baseConfig.use, //load the existing use object
     envName: "test",
-    baseURL: "https://moventai-sdet-practice-app.vercel.app/",
+    baseURL: "https://moventai-sdet-practice-app.vercel.app",
+    apiURL: "https://reqres.in/api",
     dbConfig: {
       server: "",
       dbName: "",

@@ -9,6 +9,7 @@
  */
 
 import { test, expect } from "@playwright/test";
+import pwHelpers from "../helpers/pw-helpers";
 
 /**
  * Elemet: Button, link
@@ -79,15 +80,7 @@ test.describe(
         await page.getByLabel("Password").fill("ThisIsNotAPassword");
         await page.getByRole("button", { name: "Login" }).click();
 
-        /**
-         * Add custom screenshot at test scope level
-         * @todo add this as a helper function
-         */
-        let fullPageLoginScreenshot = await page.screenshot({ fullPage: true });
-        await testInfo.attach("Login page", {
-          body: fullPageLoginScreenshot,
-          contentType: "image/png",
-        });
+        pwHelpers.takeFullPageScreenshot(page, "Login page")
 
         //await page.getByLabel("Facility").selectOption("Hongkong CURA Healthcare Center");
         await expect(page.getByLabel("Facility")).toHaveValue("Tokyo CURA Healthcare Center");

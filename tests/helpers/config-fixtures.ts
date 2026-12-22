@@ -4,6 +4,7 @@ export type EnvConfig = {
   envName: string;
   appURL: string;
   dbConfig: {};
+  apiURL: string
 };
 
 export const test = base.extend<EnvConfig>({
@@ -12,4 +13,5 @@ export const test = base.extend<EnvConfig>({
   envName: ["test", { option: true }],
   appURL: ["<provideURL>", { option: true }],
   dbConfig: [{}, { option: true }],
+  apiURL: ["<provideURL>", { option: true }],
 });

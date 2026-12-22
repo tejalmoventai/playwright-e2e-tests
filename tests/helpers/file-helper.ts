@@ -12,4 +12,7 @@ function readCSV(filePath: string): any[] {
   return csvDataArr;
 }
 
+// Read File
+// Write File
+
 export default { readCSV };

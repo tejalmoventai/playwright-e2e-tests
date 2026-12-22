@@ -27,7 +27,7 @@ export const baseConfig =  defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   //expect: {timeout: 10_000},
-  timeout: 60_000,
+  //timeout: 30_000,
   globalTimeout: 3 * 60 * 60 * 1000, // 3 hours
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
