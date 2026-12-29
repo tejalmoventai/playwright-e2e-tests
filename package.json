@@ -25,6 +25,7 @@
     "demo:test:data": "npx playwright test tests/demo/param.make.aptmnt.spec.ts --headed",
     "demo:parallel": "npx playwright test --grep @demo",
     "login:test": "npx playwright test --config=config/test.playwright.config.ts tests/functional/login.spec.ts --headed",
+    "login:test:ci": "npx playwright test --config=config/test.playwright.config.ts tests/functional/login.spec.ts",
     "login:dev": "npx playwright test --config=config/dev.playwright.config.ts tests/functional/login.spec.ts --headed",
     "test:api": "npx playwright test --config=config/test.playwright.config.ts tests/api/users.api.spec.ts"
   },
